@@ -1,4 +1,3 @@
-// src/pages/ReviewDetails.jsx
 import { useParams } from "react-router-dom";
 
 function ReviewDetails() {

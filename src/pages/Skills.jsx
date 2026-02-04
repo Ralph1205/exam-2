@@ -1,4 +1,3 @@
-// src/pages/Skills.jsx
 function Skills() {
   const skills = [
     {

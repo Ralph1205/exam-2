@@ -1,4 +1,3 @@
-// src/pages/Projects.jsx
 const projects = [
   {
     title: "Portfolio Website",

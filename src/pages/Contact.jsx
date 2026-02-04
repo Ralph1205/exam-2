@@ -1,4 +1,3 @@
-// src/pages/Contact.jsx
 function Contact() {
   return (
     <section id="contact" className="py-24 px-8 w-full">

@@ -1,37 +1,31 @@
-// src/pages/Reviews.jsx
 import { useState, useEffect } from "react";
 
 function Reviews() {
   const [reviews, setReviews] = useState([]);
   const [name, setName] = useState("");
   const [comment, setComment] = useState("");
-  const [editingId, setEditingId] = useState(null); // Track which review is being edited
+  const [editingId, setEditingId] = useState(null);
 
-  // Load reviews from localStorage
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("reviews")) || [];
     setReviews(stored);
   }, []);
 
-  // Save reviews to localStorage whenever reviews change
   useEffect(() => {
     localStorage.setItem("reviews", JSON.stringify(reviews));
   }, [reviews]);
 
-  // Add or Update review
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!name.trim() || !comment.trim()) return;
 
     if (editingId !== null) {
-      // Update existing review
       setReviews((prev) =>
         prev.map((r) => (r.id === editingId ? { ...r, name, comment } : r)),
       );
       setEditingId(null);
     } else {
-      // Add new review
       const newReview = {
         id: Date.now(),
         name,
@@ -40,7 +34,6 @@ function Reviews() {
       setReviews((prev) => [...prev, newReview]);
     }
 
-    // Clear form
     setName("");
     setComment("");
   };
@@ -61,7 +54,6 @@ function Reviews() {
         Reviews
       </h2>
 
-      {/* Form to Add/Edit */}
       <form
         onSubmit={handleSubmit}
         className="max-w-xl mx-auto mb-12 flex flex-col gap-4"
@@ -87,7 +79,6 @@ function Reviews() {
         </button>
       </form>
 
-      {/* Reviews List */}
       {reviews.length === 0 ? (
         <p className="text-center text-gray-300">No reviews yet.</p>
       ) : (

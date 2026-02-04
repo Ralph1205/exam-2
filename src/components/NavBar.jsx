@@ -1,4 +1,3 @@
-// components/Navbar.js
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 
@@ -11,7 +10,6 @@ function Navbar() {
     <nav className="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-md shadow-md px-8 py-4 flex justify-between items-center transition-all duration-300">
       <h1 className="text-2xl font-bold text-white">Ralph Portfolio</h1>
 
-      {/* Desktop Menu */}
       <div className="hidden md:flex gap-6">
         {pages.map((page) => {
           const path =
@@ -36,7 +34,6 @@ function Navbar() {
         })}
       </div>
 
-      {/* Mobile Hamburger */}
       <div className="md:hidden">
         <button
           onClick={() => setMenuOpen(!menuOpen)}
